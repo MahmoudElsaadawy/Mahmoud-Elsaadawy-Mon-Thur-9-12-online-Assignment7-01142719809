@@ -49,6 +49,7 @@ export const retrieveAllCommentsService = async(word)=> {
 
 export const mostRecentCommentsService = async(postId)=> {
   const comments = await commentModel.findAll({
+    attributes: ["id", "content", "createdAt"],
     where: {postId},
     order: [["createdAt", "DESC"]],
     limit: 3
